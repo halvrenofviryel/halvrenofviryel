@@ -1,0 +1,24 @@
+{
+  "schema": "phionyx.project-engineering.v1",
+  "project": "halvrenofviryel-profile",
+  "scope": "Static README structure only; no runtime test suite exists",
+  "checks": {
+    "offline": [
+      {
+        "name": "readme-structure",
+        "argv": [
+          "{python}",
+          "-B",
+          "-c",
+          "from pathlib import Path; import re; p=Path('README.md'); t=p.read_text(encoding='utf-8'); assert t.strip() and re.search(r'^#+\\s+.+', t, re.M) and re.search(r'\\[[^\\]]+\\]\\(https?://[^)]+\\)',t); print('STATIC_DOCUMENT_CHECK: README heading and external-link structure verified; no runtime/tests or URL availability measured')"
+        ],
+        "timeout_seconds": 30
+      }
+    ]
+  },
+  "documentation": [
+    "docs/engineering/ENGINEERING.md"
+  ],
+  "customer_release_ready": false,
+  "setup": "Python standard library only"
+}
